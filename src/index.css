@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", Georgia, cursive;
+  --font-body: "Lora", Georgia, serif;
+
+  --color-paper: #FAF5EA;
+  --color-paper-warm: #F4EAD8;
+  --color-maroon: #6A1B29;
+  --color-maroon-deep: #4A111B;
+  --color-gold: #B88B3A;
+  --color-gold-bright: #D6A857;
+  --color-ink: #2E1D20;
+  --color-ink-muted: #664D50;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: auto;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-body);
+}
+
+/* 3D Perspective utilities for the Palace Door Opening */
+.door-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+.door-leaf {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Soft horizontal + vertical feather mask so watercolor scenes melt into cotton paper on wider viewports */
+.watercolor-feather {
+  -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 6%,
+      black 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 6%,
+      black 94%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
