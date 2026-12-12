@@ -114,6 +114,10 @@ export function HeroScene() {
         {/* Scroll Down Anchor Sitting Cleanly in the Open Courtyard Passage at Bottom Center */}
         <a
           href="#families"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('families')?.scrollIntoView({ behavior: 'smooth' });
+          }}
           className="inline-flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg bg-[#FAF5EA]/75 px-4 py-1 text-[11px] font-medium tracking-[0.2em] text-[#4A111B] uppercase backdrop-blur-[1px] transition-colors hover:text-[#6A1B29] focus-visible:outline-2 focus-visible:outline-[#6A1B29]"
         >
           <span>Scroll Down</span>

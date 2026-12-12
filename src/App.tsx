@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { weddingConfig } from './config/wedding';
@@ -29,33 +28,13 @@ export default function App() {
     };
   }, [isOpened]);
 
-  // Sync Lenis smooth scroll with GSAP ScrollTrigger for fluid free scrolling
+  // Refresh GSAP ScrollTrigger measurements once scrolling is unlocked
   useEffect(() => {
     if (!isOpened) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.5,
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
     });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
+    return () => window.cancelAnimationFrame(id);
   }, [isOpened]);
 
   useEffect(() => {

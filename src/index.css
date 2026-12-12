@@ -19,7 +19,7 @@
     font-family: var(--font-body);
     background-color: var(--color-paper);
     color: var(--color-ink);
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 }
 
