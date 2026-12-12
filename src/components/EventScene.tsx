@@ -75,8 +75,7 @@ export function EventScene({ event }: EventSceneProps) {
     <section
       ref={sectionRef}
       id={event.id}
-      data-snap-page
-      className="snap-page relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
+      className="relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
     >
       {/* Full-Bleed Watercolor Scene (Garlands/Lanterns at top, Clean Cream center, Lake/Mandap at bottom) */}
       <div

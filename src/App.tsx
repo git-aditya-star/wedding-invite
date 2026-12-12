@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Lenis from 'lenis';
-import Snap from 'lenis/snap';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { weddingConfig } from './config/wedding';
@@ -30,7 +29,7 @@ export default function App() {
     };
   }, [isOpened]);
 
-  // Sync Lenis smooth scroll + page-by-page snapping with GSAP ScrollTrigger
+  // Sync Lenis smooth scroll with GSAP ScrollTrigger for fluid free scrolling
   useEffect(() => {
     if (!isOpened) return;
 
@@ -39,34 +38,13 @@ export default function App() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const isCoarsePointer =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(pointer: coarse)').matches;
-
     const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: !isCoarsePointer,
-      touchMultiplier: 1.3,
+      duration: 1.15,
+      smoothWheel: true,
+      touchMultiplier: 1.5,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
-
-    // On desktop mouse/trackpad, snap one full page per scroll gesture;
-    // on touch phones, native CSS scroll-snap-type: y mandatory handles crisp native snapping.
-    let snap: Snap | null = null;
-    if (!isCoarsePointer) {
-      snap = new Snap(lenis, {
-        type: 'lock',
-        debounce: 45,
-        duration: 0.78,
-      });
-      const pages = Array.from(
-        document.querySelectorAll<HTMLElement>('[data-snap-page]'),
-      );
-      if (pages.length > 0) {
-        snap.addElements(pages, { align: 'start' });
-      }
-    }
 
     const tick = (time: number) => {
       lenis.raf(time * 1000);
@@ -75,7 +53,6 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      snap?.destroy();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

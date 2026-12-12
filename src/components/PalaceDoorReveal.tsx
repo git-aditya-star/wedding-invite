@@ -92,7 +92,7 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
       return;
     }
 
-    const holdSeconds = courtyardVideoSrc ? 2.05 : 1.65;
+    const holdSeconds = courtyardVideoSrc ? 2.05 : 1.75;
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -109,7 +109,7 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
       {
         opacity: 0,
         scale: 0.94,
-        duration: 0.25,
+        duration: 0.3,
         ease: 'power2.in',
       },
       0,
@@ -118,46 +118,46 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
         lightBloomRef.current,
         {
           opacity: 0.65,
-          duration: 0.5,
+          duration: 0.65,
           ease: 'power2.out',
         },
-        0.12,
+        0.15,
       )
       .to(
         lightBloomRef.current,
         {
           opacity: 0,
-          duration: 0.55,
+          duration: 0.65,
           ease: 'power1.out',
         },
-        0.65,
+        0.8,
       )
       .to(
         leftDoorRef.current,
         {
           rotateY: -106,
-          duration: 1.0,
+          duration: 1.25,
           ease: 'power3.inOut',
         },
-        0.1,
+        0.14,
       )
       .to(
         rightDoorRef.current,
         {
           rotateY: 106,
-          duration: 1.0,
+          duration: 1.25,
           ease: 'power3.inOut',
         },
-        0.1,
+        0.14,
       )
       .to(
         [leftDoorRef.current, rightDoorRef.current],
         {
           opacity: 0,
-          duration: 0.3,
+          duration: 0.35,
           ease: 'power1.out',
         },
-        0.78,
+        1.05,
       );
 
     if (!courtyardVideoSrc && courtyardImgRef.current) {
@@ -167,10 +167,10 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
         {
           scale: 1.07,
           yPercent: -0.8,
-          duration: 1.85,
+          duration: 2.1,
           ease: 'power1.out',
         },
-        0.15,
+        0.2,
       );
     }
 
@@ -179,7 +179,7 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
       creamVeilRef.current,
       {
         opacity: 1,
-        duration: 0.5,
+        duration: 0.55,
         ease: 'power2.inOut',
       },
       holdSeconds,
@@ -187,10 +187,10 @@ export function PalaceDoorReveal({ isOpen, onOpen }: PalaceDoorRevealProps) {
       containerRef.current,
       {
         opacity: 0,
-        duration: 0.45,
+        duration: 0.5,
         ease: 'power2.out',
       },
-      holdSeconds + 0.45,
+      holdSeconds + 0.48,
     );
   };
 

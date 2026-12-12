@@ -64,8 +64,7 @@ export function HeroScene() {
     <section
       ref={sectionRef}
       id="hero"
-      data-snap-page
-      className="snap-page relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
+      className="relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
     >
       {/* Seamless Half-Concave Arch Watercolor Scene */}
       <div

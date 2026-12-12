@@ -86,8 +86,7 @@ export function FamiliesScene() {
       <section
         ref={sectionRef}
         id="families"
-        data-snap-page
-        className="snap-page relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
+        className="relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
       >
         <div
           ref={bgRef}
@@ -149,8 +148,7 @@ export function FamiliesScene() {
       {/* Seamless Editorial Vignette: Illustrated Couple + Countdown */}
       <section
         id="save-the-dates"
-        data-snap-page
-        className="snap-page relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#FAF5EA] px-6 py-10 text-center text-[#2E1D20] sm:py-14"
+        className="relative bg-[#FAF5EA] px-6 py-14 text-center text-[#2E1D20] sm:py-20"
       >
         <div
           ref={coupleRef}
