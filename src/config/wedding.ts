@@ -63,6 +63,9 @@ export interface WeddingConfig {
   countdownTargetIso: string;
   assets: {
     openingDoors: ResponsiveAsset;
+    courtyardEntry: ResponsiveAsset;
+    courtyardVideoSrc?: string;
+    courtyardPoster?: string;
     heroWatercolor: ResponsiveAsset;
     familiesWatercolor: ResponsiveAsset;
     couplePortrait: ResponsiveAsset;
@@ -117,6 +120,13 @@ export const weddingConfig: WeddingConfig = {
       src900: '/assets/images/opening-doors-900.webp',
       alt: 'Carved teakwood and antique brass royal palace doors',
     },
+    courtyardEntry: {
+      src540: '/assets/images/courtyard-entry-540.webp',
+      src900: '/assets/images/courtyard-entry-900.webp',
+      alt: 'Sunlit palace courtyard grounds with carved archway, marigold garlands, and reflecting pools',
+    },
+    courtyardVideoSrc: '/assets/video/courtyard-walkin.mp4',
+    courtyardPoster: '/assets/images/courtyard-poster.webp',
     heroWatercolor: {
       src540: '/assets/images/wc-hero-540.webp',
       src900: '/assets/images/wc-hero-900.webp',

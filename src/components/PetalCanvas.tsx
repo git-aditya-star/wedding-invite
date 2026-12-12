@@ -317,10 +317,10 @@ export default function PetalCanvas() {
     };
     window.addEventListener('wedding:throw-flowers', handleCustomThrow);
 
-    // Welcome flower throw timed cleanly as the 3D palace doors swing open
+    // Welcome flower throw timed cleanly as the walk-in video dissolves onto the Hero page
     const welcomeTimer = window.setTimeout(() => {
       triggerFlowerThrow('welcome');
-    }, 750);
+    }, 3550);
 
     // Track scroll velocity so ambient leaves/petals flutter responsively as the guest scrolls
     let lastScrollY = window.scrollY;
