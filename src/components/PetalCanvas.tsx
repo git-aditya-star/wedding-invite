@@ -320,7 +320,7 @@ export default function PetalCanvas() {
     // Welcome flower throw timed cleanly as the walk-in video dissolves onto the Hero page
     const welcomeTimer = window.setTimeout(() => {
       triggerFlowerThrow('welcome');
-    }, 3550);
+    }, 2150);
 
     // Track scroll velocity so ambient leaves/petals flutter responsively as the guest scrolls
     let lastScrollY = window.scrollY;

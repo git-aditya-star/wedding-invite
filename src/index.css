@@ -23,6 +23,17 @@
   }
 }
 
+@media (pointer: coarse) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  .snap-page {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
 .font-script {
   font-family: var(--font-script);
 }

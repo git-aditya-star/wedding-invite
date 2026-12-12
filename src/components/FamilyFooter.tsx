@@ -9,7 +9,11 @@ export function FamilyFooter({ onReplayDoors }: FamilyFooterProps) {
   const { blessings, contacts, couple, invocation } = weddingConfig;
 
   return (
-    <footer className="relative z-10 border-t border-[#B88B3A]/30 bg-[#FAF5EA] px-6 pt-16 pb-28 text-[#2E1D20] sm:pt-20 sm:pb-32">
+    <footer
+      id="blessings"
+      data-snap-page
+      className="snap-page relative z-10 flex min-h-[100dvh] flex-col justify-center border-t border-[#B88B3A]/30 bg-[#FAF5EA] px-6 pt-16 pb-24 text-[#2E1D20] sm:pt-20 sm:pb-28"
+    >
       <div className="mx-auto max-w-[540px] text-center">
         <p className="text-xs font-medium tracking-[0.22em] text-[#6A1B29] uppercase">
           {blessings.heading}

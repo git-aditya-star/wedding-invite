@@ -86,7 +86,8 @@ export function FamiliesScene() {
       <section
         ref={sectionRef}
         id="families"
-        className="relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
+        data-snap-page
+        className="snap-page relative flex min-h-[max(100dvh,calc(min(100vw,460px)*1.74))] items-center justify-center overflow-hidden bg-[#FAF5EA] text-[#2E1D20]"
       >
         <div
           ref={bgRef}
@@ -146,7 +147,11 @@ export function FamiliesScene() {
       </section>
 
       {/* Seamless Editorial Vignette: Illustrated Couple + Countdown */}
-      <section className="relative bg-[#FAF5EA] px-6 py-14 text-center text-[#2E1D20] sm:py-20">
+      <section
+        id="save-the-dates"
+        data-snap-page
+        className="snap-page relative flex min-h-[100dvh] flex-col items-center justify-center bg-[#FAF5EA] px-6 py-10 text-center text-[#2E1D20] sm:py-14"
+      >
         <div
           ref={coupleRef}
           className="mx-auto max-w-[460px] will-change-transform"
@@ -158,16 +163,16 @@ export function FamiliesScene() {
             {couple.invitationBody}
           </p>
 
-          <div className="my-8">
+          <div className="my-6">
             <CountdownStrip />
           </div>
 
           {!coupleError && (
-            <div className="relative mx-auto aspect-[9/14] w-full max-w-[290px] overflow-hidden rounded-t-[145px] rounded-b-xl border border-[#B88B3A]/45 bg-[#F4EAD8] shadow-[0_14px_38px_rgba(46,29,32,0.12)]">
+            <div className="relative mx-auto aspect-[9/14] w-full max-w-[min(64vw,265px)] overflow-hidden rounded-t-[135px] rounded-b-xl border border-[#B88B3A]/45 bg-[#F4EAD8] shadow-[0_14px_38px_rgba(46,29,32,0.12)]">
               <img
                 src={assets.couplePortrait.src540}
                 srcSet={`${assets.couplePortrait.src540} 540w, ${assets.couplePortrait.src900} 900w`}
-                sizes="(max-width: 640px) 75vw, 290px"
+                sizes="(max-width: 640px) 64vw, 265px"
                 alt={assets.couplePortrait.alt}
                 loading="lazy"
                 decoding="async"
